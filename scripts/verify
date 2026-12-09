@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+# The repo's check, run by CI on every pull request and by hand before pushing.
+# Covers every tracked file it knows how to check: JSON and YAML parse, Python
+# compiles, relative Markdown links point at something that exists, shell
+# scripts pass shellcheck and workflows pass actionlint.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+for tool in python3 shellcheck actionlint; do
+  command -v "$tool" >/dev/null || { echo "verify: $tool is not installed; install it and re-run" >&2; exit 1; }
+done
+
+fail=0
+
+python3 - <<'PY' || fail=1
+import json, pathlib, re, subprocess, sys, urllib.parse
+
+try:
+    import yaml
+except ImportError:
+    sys.exit("verify: PyYAML is missing (python3 -m pip install pyyaml)")
+
+FENCE = re.compile(r"(?ms)^[ \t]*(```|~~~).*?^[ \t]*\1[ \t]*$")
+INLINE_CODE = re.compile(r"`[^`\n]*`")
+LINK = re.compile(r"\]\((?:<([^>\n]+)>|([^)\s]+))")
+# A URL, a same-page anchor, or a root-absolute path whose root depends on where the page is served.
+NOT_RELATIVE = re.compile(r"^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|/|#)")
+KINDS = {".json": "JSON", ".yml": "YAML", ".yaml": "YAML", ".py": "Python", ".md": "Markdown"}
+
+
+def broken_links(path, text):
+    text = INLINE_CODE.sub("", FENCE.sub("", text))
+    for match in LINK.finditer(text):
+        target = match.group(1) or match.group(2)
+        if NOT_RELATIVE.match(target):
+            continue
+        if not (path.parent / urllib.parse.unquote(re.split(r"[#?]", target)[0])).exists():
+            yield target
+
+
+tracked = subprocess.run(
+    ["git", "ls-files", "-z"], check=True, capture_output=True, text=True
+).stdout.split("\0")
+counts = dict.fromkeys(KINDS.values(), 0)
+problems = []
+for name in filter(None, tracked):
+    path = pathlib.Path(name)
+    kind = KINDS.get(path.suffix)
+    if kind is None or not path.is_file():
+        continue
+    counts[kind] += 1
+    try:
+        text = path.read_text(encoding="utf-8")
+        if kind == "JSON":
+            json.loads(text)
+        elif kind == "YAML":
+            list(yaml.safe_load_all(text))
+        elif kind == "Python":
+            compile(text, name, "exec")
+        else:
+            problems += [f"{name}: broken relative link ({t})" for t in broken_links(path, text)]
+    except (ValueError, SyntaxError, yaml.YAMLError) as err:
+        problems.append(f"{name}: {kind} does not parse: {err}")
+
+for problem in problems:
+    print(f"FAIL {problem}")
+print("checked " + ", ".join(f"{n} {kind} files" for kind, n in counts.items()))
+sys.exit(1 if problems else 0)
+PY
+
+mapfile -d '' scripts < <(git ls-files -z -- '*.sh' scripts/verify)
+echo "shellcheck: ${#scripts[@]} shell scripts"
+shellcheck "${scripts[@]}" || fail=1
+
+mapfile -d '' workflows < <(git ls-files -z -- '.github/workflows/*.yml' '.github/workflows/*.yaml')
+echo "actionlint: ${#workflows[@]} workflow files"
+actionlint "${workflows[@]}" || fail=1
+
+if [ "$fail" -ne 0 ]; then
+  echo "verify: FAILED" >&2
+  exit 1
+fi
+echo "verify: ok"
