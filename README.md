@@ -21,11 +21,11 @@ Also: [grasping-straws](https://github.com/gr8monk3ys/grasping-straws), an Obliq
 ## Latest posts
 
 <!-- BLOG-POST-LIST:START -->
+- [Every Working System Was Once a Small One](https://lscaturchio.xyz/blog/every-working-system-was-small)
+- [The Backtest Said 646 Percent](https://lscaturchio.xyz/blog/the-backtest-said-646-percent)
 - [The Audit Only Checks What It Can Reach](https://lscaturchio.xyz/blog/audit-only-checks-what-it-reaches)
 - [The Rational Actor Is Dead](https://lscaturchio.xyz/blog/rational-actor-myth)
 - [Silicon Valley&#39;s Death Problem](https://lscaturchio.xyz/blog/death-denial-silicon-valley)
-- [Boredom Is a Skill &lpar;The Attention Economy #4&rpar;](https://lscaturchio.xyz/blog/boredom-is-a-skill)
-- [Nihilism Is Lazy Philosophy](https://lscaturchio.xyz/blog/nihilism-is-lazy)
 <!-- BLOG-POST-LIST:END -->
 
 ## Tools
