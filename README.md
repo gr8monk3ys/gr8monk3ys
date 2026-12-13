@@ -38,11 +38,11 @@ Also: [grasping-straws](https://github.com/gr8monk3ys/grasping-straws), an Obliq
 ## Latest posts
 
 <!-- BLOG-POST-LIST:START -->
+- [Five People, Five Phases](https://lscaturchio.xyz/blog/five-people-five-phases)
+- [A Proof Nobody Has Read](https://lscaturchio.xyz/blog/a-proof-nobody-has-read)
 - [Every Working System Was Once a Small One](https://lscaturchio.xyz/blog/every-working-system-was-small)
 - [The Backtest Said 646 Percent](https://lscaturchio.xyz/blog/the-backtest-said-646-percent)
 - [The Audit Only Checks What It Can Reach](https://lscaturchio.xyz/blog/audit-only-checks-what-it-reaches)
-- [The Rational Actor Is Dead](https://lscaturchio.xyz/blog/rational-actor-myth)
-- [Silicon Valley&#39;s Death Problem](https://lscaturchio.xyz/blog/death-denial-silicon-valley)
 <!-- BLOG-POST-LIST:END -->
 
 ## Tools
