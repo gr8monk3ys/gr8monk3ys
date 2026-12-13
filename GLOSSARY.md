@@ -21,7 +21,7 @@ _Avoid_: placeholder, anchor
 _Avoid_: API, blog API
 
 **Latest Blog Posts workflow**:
-`.github/workflows/blog-posts.yml`. Runs daily at 00:00 UTC and on manual dispatch, pulls the five newest Feed entries (`max_post_count: 5`) into the Blog post list, and commits the result.
+`.github/workflows/blog-posts.yml`. Runs daily at 00:00 UTC and on manual dispatch, pulls the five newest Feed entries (`max_post_count: 5`) into the Blog post list, and opens a pull request from `auto/blog-posts` with the result.
 _Avoid_: cron job, updater
 
 **Projects**:

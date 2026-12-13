@@ -6,6 +6,8 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
+  actions: write
 
 jobs:
   update-readme:
@@ -21,3 +23,24 @@ jobs:
           max_post_count: 5
           readme_path: "./README.md"
           comment_tag_name: "BLOG-POST-LIST"
+          skip_commit: true
+      # main takes changes only through a pull request with a green `check`.
+      # A push made with GITHUB_TOKEN starts no workflow, so ci is started here.
+      - name: Open a pull request with the new list
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet README.md && exit 0
+          if git fetch -q --depth=1 origin auto/blog-posts 2>/dev/null && git diff --quiet FETCH_HEAD -- README.md; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C auto/blog-posts
+          git commit -qm "docs(readme): latest blog posts" README.md
+          git push --force origin auto/blog-posts
+          gh pr view auto/blog-posts --json state -q .state | grep -qx OPEN ||
+            gh pr create --base main --head auto/blog-posts --label automated \
+              --title "docs(readme): latest blog posts" \
+              --body "The five newest posts from https://lscaturchio.xyz/api/rss, written by the Latest Blog Posts workflow."
+          gh workflow run ci.yml --ref auto/blog-posts

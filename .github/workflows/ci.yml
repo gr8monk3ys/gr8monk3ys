@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # The Latest Blog Posts workflow starts this on its own pull request.
+  workflow_dispatch:
 
 permissions:
   contents: read
