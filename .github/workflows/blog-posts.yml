@@ -6,6 +6,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   update-readme:
@@ -13,11 +14,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
       - name: Pull in blog posts
-        uses: gautamkrishnar/blog-post-workflow@v1
+        uses: gautamkrishnar/blog-post-workflow@7d88c6958c21b0d0032567cd37f0eb93f1afce8b # 1.9.8
         with:
           feed_list: "https://lscaturchio.xyz/api/rss"
           max_post_count: 5
           readme_path: "./README.md"
           comment_tag_name: "BLOG-POST-LIST"
+          skip_commit: true
+      # main takes changes only through a pull request with a green `check`.
+      - name: Open a pull request with the new list
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet README.md && exit 0
+          if git fetch -q --depth=1 origin auto/blog-posts 2>/dev/null && git diff --quiet FETCH_HEAD -- README.md; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C auto/blog-posts
+          git commit -qm "docs(readme): latest blog posts" README.md
+          git push --force origin auto/blog-posts
+          gh pr view auto/blog-posts --json state -q .state | grep -qx OPEN ||
+            gh pr create --base main --head auto/blog-posts --label automated \
+              --title "docs(readme): latest blog posts" \
+              --body "The five newest posts from https://lscaturchio.xyz/api/rss, written by the Latest Blog Posts workflow. GitHub holds the ci run of a pull request opened by a workflow until someone with write access approves it (Approve and run)."
