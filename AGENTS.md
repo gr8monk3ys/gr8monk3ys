@@ -1,5 +1,12 @@
 # gr8monk3ys
 
+## How we work
+
+- **Corrections become checks:** a mistake corrected twice becomes a lint,
+  type or test whose error names the fix; delete the prose once it lands.
+- Simplest correct fix at the root cause, not the smallest diff. Later agents
+  copy band-aids.
+
 ## Agent skills
 
 ### Issue tracker
