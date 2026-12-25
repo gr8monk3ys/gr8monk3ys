@@ -6,7 +6,8 @@
 I'm an engineer in Los Angeles. I build AI and web tools that show their
 sources, run a one-person practice called
 [VivanceData](https://www.vivancedata.com) for contractors and other field
-businesses, and write at [lscaturchio.xyz](https://lscaturchio.xyz).
+businesses, and write at [lscaturchio.xyz](https://lscaturchio.xyz). In February
+2027 I start at IBM as a Technical Sales Engineer.
 
 ### Things I made
 
