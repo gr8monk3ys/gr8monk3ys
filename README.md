@@ -9,29 +9,49 @@ sources, run a one-person practice called
 businesses, and write at [lscaturchio.xyz](https://lscaturchio.xyz). In February
 2027 I start at IBM as a Technical Sales Engineer.
 
-### Things I made
+<table>
+  <tr>
+    <td width="33%"><a href="https://verso-diary.vercel.app"><img src="assets/work/verso.webp" alt="Verso home page: Log the art you actually see, above a Van Gogh, an Egyptian figure and a period room"></a></td>
+    <td width="33%"><a href="https://numen.lscaturchio.xyz"><img src="assets/work/numen.webp" alt="Numen: a gothic astronomical clock with a name drawn as one line across the dial"></a></td>
+    <td width="33%"><a href="https://find-my-doggo-nine.vercel.app"><img src="assets/work/find-my-doggo.webp" alt="Find My Doggo: a yellow Lost My Dog poster and a pink Found a Dog poster on a blue wall"></a></td>
+  </tr>
+  <tr>
+    <td><a href="https://github.com/gr8monk3ys/verso"><b>Verso</b></a><br>A diary for artworks.</td>
+    <td><a href="https://github.com/gr8monk3ys/numerology"><b>Numen</b></a><br>Numerology that shows its working.</td>
+    <td><a href="https://github.com/gr8monk3ys/find-my-doggo"><b>Find My Doggo</b></a><br>Lost and found dogs, no account.</td>
+  </tr>
+  <tr>
+    <td><a href="https://blog-ai.vivancedata.com"><img src="assets/work/blog-ai.webp" alt="Blog AI home page with a marked-up draft in red ink"></a></td>
+    <td><a href="https://healthcalc.xyz"><img src="assets/work/healthcalc.webp" alt="HealthCalc home page, laid out like a nutrition label"></a></td>
+    <td><a href="https://playmonkeysmp.com"><img src="assets/work/monkey-smp.webp" alt="Monkey SMP spawn plaza in Minecraft, with a stone gate and tree houses"></a></td>
+  </tr>
+  <tr>
+    <td><a href="https://github.com/gr8monk3ys/blog-ai"><b>Blog AI</b></a><br>Drafts in your voice, one visible stage at a time.</td>
+    <td><a href="https://github.com/gr8monk3ys/healthcalc.xyz"><b>HealthCalc</b></a><br>56 calculators, each checked against sums done by hand.</td>
+    <td><a href="https://github.com/gr8monk3ys/monkey-smp-server"><b>Monkey SMP</b></a><br>A Minecraft server. Season 1 opens 30 January 2027.</td>
+  </tr>
+</table>
 
-- [**merge-gate**](https://github.com/gr8monk3ys/merge-gate) merges bot PRs across 40+ of my repos when the required checks are green on that exact commit and a second Claude job has reviewed the diff. Anything but a known small change needs a full review. `DECISIONS.md` says why each rule exists.
-- [**blog-AI**](https://github.com/gr8monk3ys/blog-AI) writes blog posts in stages, in a trained brand voice, with optional web research and a claim-by-claim fact check. [Live](https://blog-ai.vivancedata.com).
-- [**backtest-audit**](https://github.com/gr8monk3ys/backtest-audit) reads a trade log from any framework and flags the defects that silently inflate a backtest. Ships as a GitHub Action.
-- [**lscaturchio.xyz**](https://github.com/gr8monk3ys/lscaturchio.xyz) is my site: 88 essays, a portfolio, and a chat box that answers from the essays. Every title is drawn as one line across a wheel of letters.
-- [**healthcalc.xyz**](https://github.com/gr8monk3ys/healthcalc.xyz) is 56 health calculators, with tests that compare the results to arithmetic worked out by hand. [Live](https://healthcalc.xyz).
-- [**remedi**](https://github.com/gr8monk3ys/remedi) looks up a medication and shows related natural remedies, how strong the evidence is, and known interactions. [Live](https://remedi.lscaturchio.xyz).
-- [**trading-bot**](https://github.com/gr8monk3ys/trading-bot) asked whether a retail momentum system can beat the market. It can't: +17.6% against SPY's +95.3% over 2020 to 2024, and the README leads with that.
-- [**spotify**](https://github.com/gr8monk3ys/spotify) turned 3,001 liked songs into 221 genre playlists, 97 of them sequenced by key and tempo, tested against an in-memory fake of the Spotify API.
+### Worth reading
 
-### Also live
+- [**merge-gate**](https://github.com/gr8monk3ys/merge-gate) merges the bot pull requests a computation can prove boring. The rest wait for a review. `DECISIONS.md` tells what went wrong before each rule.
+- [**trading-bot**](https://github.com/gr8monk3ys/trading-bot) tried seven ideas to beat holding SPY. None did. The README leads with the chart.
+- [**backtest-audit**](https://github.com/gr8monk3ys/backtest-audit) reads a trade log and names the defects that inflate it. I wrote it after my own backtest lied to me.
+- [**lscaturchio.xyz**](https://github.com/gr8monk3ys/lscaturchio.xyz) is my site: 88 essays, and a chat box that names the ones it answered from. Every title is drawn as one line across a wheel of letters.
+- [**remedi**](https://github.com/gr8monk3ys/remedi) shows natural remedies related to a medication. The interesting part is what its tests forbid it to say.
+- [**spotify**](https://github.com/gr8monk3ys/spotify) turned 3,001 liked songs into 221 playlists. The hard part was knowing when two songs are the same song.
+- [**skills**](https://github.com/gr8monk3ys/skills) is my Claude Code plugin. One hook will not let a session finish while the tests fail.
 
-[Link Flame](https://link-flame.lscaturchio.xyz) (free guides to lower-waste swaps) ·
-[Finance Owl](https://finance-owl.lscaturchio.xyz) (personal finance manager you host yourself) ·
-[Album Conceptualizer](https://album-conceptualizer.lscaturchio.xyz) (concept-album workspace) ·
-[Numen](https://numen.lscaturchio.xyz) (numerology calculator) ·
-[Grasping Straws](https://straws.lscaturchio.xyz) (lateral-thinking cards) ·
-[UI](https://ui.lscaturchio.xyz) (shadcn registry) ·
-[Cocoon](https://cocoon.lscaturchio.xyz) (calm-browsing Chrome extension, not in the store yet) ·
-[Monkey SMP](https://playmonkeysmp.com) (Minecraft server) ·
-[Moneta](https://moneta-opal-alpha.vercel.app) (5-minute finance lessons) ·
-[Free VST Plugins](https://gr8monk3ys.github.io/VSTs/) (pinned plugin catalog)
+### Also here
+
+[Link Flame](https://github.com/gr8monk3ys/link-flame) (guides to wasting less, claims checked) ·
+[Album Conceptualizer](https://github.com/gr8monk3ys/album-conceptualizer) (plan a concept album) ·
+[Finance Owl](https://github.com/gr8monk3ys/finance-owl) (bills before they are due, on your own server) ·
+[Cocoon](https://github.com/gr8monk3ys/cocoon) (takes the feed out of social media) ·
+[Moneta](https://github.com/gr8monk3ys/moneta) (short money lessons) ·
+[Minecraft mods](https://github.com/gr8monk3ys/minecraft-mods) (thirteen small ones) ·
+[Free VST Plugins](https://gr8monk3ys.github.io/VSTs/) (a pinned catalog) ·
+[Kaggle](https://github.com/gr8monk3ys/kaggle) (notebooks and datasets)
 
 ### Latest essays
 
